@@ -177,6 +177,34 @@ footer p{margin:0}
 .quote .note{margin-top:4px}
 @media(max-width:860px){.proof ul{grid-template-columns:repeat(2,minmax(0,1fr))}.planner{grid-template-columns:1fr;grid-template-areas:"head" "svg" "foot";row-gap:14px}}
 @media(max-width:520px){.quote .row2{grid-template-columns:1fr;gap:0}.proof ul{gap:18px 16px}.proof li{display:block}.proof svg{display:block;margin-bottom:6px;width:26px;height:26px}.proof b{display:block;font-size:16px}.proof span{display:block;font-size:13.5px}}
+/* motion, matched to Jasuri Financial */
+@view-transition{navigation:auto}
+::view-transition-old(root){animation:wlOut .25s ease both}
+::view-transition-new(root){animation:wlIn .45s ease both}
+@keyframes wlOut{to{opacity:0}}
+@keyframes wlIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.hero-text{animation:wlIn .8s cubic-bezier(.2,.7,.2,1) .1s both}
+.hero picture img{animation:wlZoom 1.6s ease both}
+@keyframes wlZoom{from{transform:scale(1.06)}to{transform:none}}
+header{transition:background .3s ease,box-shadow .3s ease}
+.bar{transition:height .3s ease}.bar .logo{transition:height .3s ease}
+header.shrink{background:rgba(20,18,16,.96);box-shadow:0 6px 24px rgba(0,0,0,.28)}
+header.shrink .bar{height:58px}header.shrink .bar .logo{height:38px}
+nav a{padding-bottom:4px;background:linear-gradient(var(--amber),var(--amber)) 0 100%/0 2px no-repeat;transition:background-size .25s ease,color .2s,opacity .2s}
+nav a:hover{background-size:100% 2px}
+.card{transition:transform .3s ease,box-shadow .3s ease}
+.card:hover{transform:translateY(-4px);box-shadow:0 14px 34px rgba(28,26,23,.12)}
+.card img{transition:transform .6s ease}.card:hover img{transform:scale(1.04)}
+.reveal{transition:opacity .75s cubic-bezier(.2,.7,.2,1),transform .75s cubic-bezier(.2,.7,.2,1)}
+.reveal:not(.seen){transform:translateY(28px)}
+.grid .card:nth-child(2),.steps .step:nth-child(2){transition-delay:.1s}
+.grid .card:nth-child(3),.steps .step:nth-child(3){transition-delay:.2s}
+.grid .card:nth-child(4){transition-delay:.05s}.grid .card:nth-child(5){transition-delay:.15s}.grid .card:nth-child(6){transition-delay:.25s}
+.card.seen:hover{transition-delay:0s}
+.proof li{opacity:0;transform:translateY(12px);transition:opacity .6s ease,transform .6s ease}
+.proof.seen li{opacity:1;transform:none}
+.proof.seen li:nth-child(2){transition-delay:.1s}.proof.seen li:nth-child(3){transition-delay:.2s}.proof.seen li:nth-child(4){transition-delay:.3s}
+@media(prefers-reduced-motion:reduce){::view-transition-old(root),::view-transition-new(root){animation:none}.hero-text,.hero picture img{animation:none}.card,.card img,.bar,.bar .logo,header{transition:none}.card:hover,.card:hover img{transform:none}.proof li{opacity:1;transform:none;transition:none}}
 @media(max-width:860px){nav{display:none}.bar .btn{margin-left:auto}}
 @media(max-width:760px){
  .split,.hex .split{grid-template-columns:1fr}
@@ -549,6 +577,14 @@ footer p{margin:0}
   if (via === 'email') location.href = 'mailto:info@westlightaz.com?subject=' + encodeURIComponent('Estimate request: ' + svc) + '&body=' + encodeURIComponent(body);
   else location.href = 'sms:+19166641791?&body=' + encodeURIComponent(body);
  });
+}
+{
+ /* shrink header on scroll, fade in the trust row */
+ const hd = document.querySelector('header');
+ const onScroll = () => hd.classList.toggle('shrink', window.scrollY > 40);
+ window.addEventListener('scroll', onScroll, { passive: true }); onScroll();
+ const proof = document.querySelector('.proof');
+ if (proof) { if ('IntersectionObserver' in window) { const po = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) { proof.classList.add('seen'); po.disconnect(); } }, { threshold: .3 }); po.observe(proof); } else proof.classList.add('seen'); }
 }
 </script>
 </body>
